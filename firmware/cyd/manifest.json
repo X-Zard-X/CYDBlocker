@@ -1,6 +1,6 @@
 {
   "name": "CYDBlocker CYD",
-  "version": "3.0.0",
+  "version": "1.0.0",
   "new_install_prompt_erase": true,
   "builds": [
     {
