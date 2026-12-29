@@ -9,7 +9,7 @@
 <p align="center">
   <a href="https://x-zard-x.github.io/CYDBlocker/"><strong>🚀 Install CYDBlocker</strong></a>
   ·
-  <a href="https://github.com/X-Zard-X/CYDBlocker/issues">Report a bug</a>
+  <a href="https://github.com/X-Zard-X/CYDBlocker/issues/new">Report a bug</a>
   ·
   <a href="https://github.com/X-Zard-X/CYDBlocker">⭐ Star on GitHub</a>
 </p>
