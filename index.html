@@ -1,246 +1,130 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CYDBlocker by Zard</title>
-
-  <script type="module"
-    src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module">
-  </script>
-
-  <style>
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      background: #101827;
-      color: white;
-      font-family: Arial, sans-serif;
-      text-align: center;
-      padding: 50px 15px;
-      margin: 0;
-    }
-
-    .container {
-      max-width: 500px;
-      margin: auto;
-      background: #1e293b;
-      padding: 30px;
-      border-radius: 18px;
-      border: 1px solid #334155;
-    }
-
-    h1 {
-      color: #22d3ee;
-      margin-bottom: 5px;
-    }
-
-    .subtitle {
-      color: #94a3b8;
-    }
-
-    select, button {
-      padding: 14px;
-      border-radius: 10px;
-      font-size: 16px;
-      margin: 12px 0;
-    }
-
-    select {
-      width: 90%;
-      background: #0f172a;
-      color: white;
-      border: 1px solid #475569;
-    }
-
-    button {
-      background: #16a34a;
-      color: white;
-      border: none;
-      cursor: pointer;
-      width: 90%;
-    }
-
-    button:hover {
-      background: #15803d;
-    }
-
-    .version-card {
-      background: #0f172a;
-      border: 1px solid #334155;
-      padding: 18px;
-      border-radius: 12px;
-      margin: 20px 0;
-    }
-
-    .version {
-      color: #22d3ee;
-      font-size: 25px;
-      font-weight: bold;
-      margin: 10px;
-    }
-
-    .status {
-      color: #94a3b8;
-      font-size: 14px;
-      min-height: 20px;
-    }
-
-    .update {
-      color: #4ade80;
-      font-weight: bold;
-    }
-
-    .error {
-      color: #f87171;
-    }
-
-    .install-button {
-      display: block;
-      margin: 15px auto;
-    }
-
-    .install-button button {
-      background: #16a34a;
-      width: 90%;
-    }
-
-    footer {
-      margin-top: 25px;
-      color: #64748b;
-      font-size: 13px;
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CYDBlocker installer</title>
+<script type="module" src="https://cdn.jsdelivr.net/npm/esp-web-tools@10.1.0/dist/web/install-button.js?module"></script>
+<style>
+:root{color-scheme:light;--bg:#eef1f6;--fg:#141a2e;--mute:#525b75;--card:#fff;--line:#c9d0e0;--accent:#2438c9;--on:#fff;--pcb:#f2c230}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#101526;--fg:#e8ebf5;--mute:#a3abc4;--card:#19203a;--line:#323c60;--accent:#8b9cff;--on:#101526}}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,sans-serif}
+main{max-width:34rem;margin:auto;padding:2.5rem 1.25rem}
+h1{font-size:2.6rem;line-height:1.05;margin:0 0 .5rem;letter-spacing:-.03em}
+p{color:var(--mute);margin:.25rem 0 1rem}
+fieldset{border:0;padding:0;margin:1.5rem 0;display:grid;gap:.75rem;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr))}
+legend{font-weight:600;margin-bottom:.5rem}
+label{background:var(--card);border:2px solid var(--line);border-radius:.5rem;padding:.9rem;cursor:pointer}
+label:has(:checked){border-color:var(--accent);box-shadow:inset 0 -6px var(--pcb)}
+label small{display:block;color:var(--mute)}
+button{font:600 1.05rem system-ui,sans-serif;background:var(--accent);color:var(--on);border:0;border-radius:.5rem;padding:.9rem 1.4rem;cursor:pointer;width:100%}
+:focus-visible{outline:3px solid var(--pcb);outline-offset:2px}
+details{border-top:1px solid var(--line);padding:.8rem 0}
+summary{font-weight:600;cursor:pointer}
+a{color:var(--accent)}
+h2{font-size:1.25rem;margin:2rem 0 .5rem}
+#notes p{white-space:pre-wrap;overflow-wrap:anywhere}
+#share{width:auto;font-size:.875rem;padding:.4rem .8rem;background:transparent;color:var(--accent);border:2px solid var(--line);margin-top:1.5rem}
+</style>
 </head>
-
 <body>
+<main>
+  <h1>CYDBlocker</h1>
+  <p>An ad blocker that runs on an ESP32. Pick your board, plug it in and install from your browser.</p>
 
-  <div class="container">
+  <fieldset>
+    <legend>Your board</legend>
+    <label><input type="radio" name="board" value="firmware/cyd/manifest.json" checked> CYD<small>ESP32-2432S028, with screen</small></label>
+    <label><input type="radio" name="board" value="firmware/esp32/manifest.json"> DevKit V1<small>ESP32, no screen</small></label>
+  </fieldset>
 
-    <h1>CYDBlocker</h1>
-    <p class="subtitle">Official Firmware Installer</p>
-    <p>by Zard</p>
+  <p id="version" role="status">Checking firmware version…</p>
 
-    <h3>Select your board</h3>
+  <esp-web-install-button manifest="firmware/cyd/manifest.json">
+    <button slot="activate">Install CYDBlocker</button>
+    <p slot="unsupported">This browser can’t flash boards. Open this page in Chrome or Edge on a computer.</p>
+    <p slot="not-allowed">Open this page over HTTPS to install.</p>
+  </esp-web-install-button>
 
-    <select id="board">
-      <option value="esp32">ESP32 DevKit V1</option>
-      <option value="cyd">ESP32-2432S028 (CYD)</option>
-    </select>
+  <h2>How to install</h2>
+  <ol>
+    <li>Plug your board into the computer with a USB data cable.</li>
+    <li>Pick your board, then press Install CYDBlocker.</li>
+    <li>Choose the serial port in the browser window and confirm. Erasing clears saved settings.</li>
+    <li>Keep the cable connected until it says it’s done.</li>
+  </ol>
 
-    <div class="version-card">
-      <h3>Latest Available Firmware</h3>
+  <h2>After installing</h2>
+  <ol>
+    <li>Join the Wi-Fi network “CYDBlocker Setup” with your phone or computer.</li>
+    <li>Open <strong>192.168.4.1</strong> (DevKit V1: <strong>192.168.4.1/setup</strong>) and enter your 2.4 GHz Wi-Fi details.</li>
+    <li>After it restarts, find its IP address on the CYD screen, your router’s device list or the serial logs.</li>
+    <li>Set that IP as the DNS server on your router or device.</li>
+  </ol>
 
-      <div class="version" id="version">
-        Checking...
-      </div>
+  <h2>What’s new</h2>
+  <div id="notes"><p>Loading release notes…</p></div>
 
-      <p id="versionName">Loading firmware information...</p>
-
-      <p class="status" id="status">
-        Checking GitHub...
-      </p>
-
-      <button id="checkButton">
-        Check for Updates
-      </button>
-    </div>
-
-    <esp-web-install-button
-      id="installer"
-      class="install-button"
-      manifest="./firmware/esp32/manifest.json">
-
-      <button slot="activate">
-        Install / Update CYDBlocker
-      </button>
-
-    </esp-web-install-button>
-
-    <p class="subtitle">
-      Connect your ESP32 using a USB data cable.
-    </p>
-
-    <footer>
-      CYDBlocker by Zard<br>
-      Official Firmware Installer
-    </footer>
-
-  </div>
-
-  <script>
-    const board = document.getElementById("board");
-    const installer = document.getElementById("installer");
-
-    const versionElement = document.getElementById("version");
-    const versionName = document.getElementById("versionName");
-    const statusElement = document.getElementById("status");
-    const checkButton = document.getElementById("checkButton");
-
-    let currentManifest = "";
-
-    async function checkVersion() {
-      const selectedBoard = board.value;
-
-      const manifestPath =
-        "./firmware/" + selectedBoard + "/manifest.json";
-
-      currentManifest = manifestPath;
-
-      installer.setAttribute("manifest", manifestPath);
-
-      versionElement.textContent = "Checking...";
-      versionName.textContent = "Loading firmware information...";
-      statusElement.textContent = "Connecting to GitHub...";
-      statusElement.className = "status";
-
-      try {
-        const response = await fetch(
-          manifestPath + "?t=" + Date.now(),
-          { cache: "no-store" }
-        );
-
-        if (!response.ok) {
-          throw new Error("Could not find firmware manifest.");
-        }
-
-        const manifest = await response.json();
-
-        if (currentManifest !== manifestPath) return;
-
-        if (!manifest.version) {
-          throw new Error("Firmware version is missing.");
-        }
-
-        versionElement.textContent = "v" + manifest.version;
-
-        versionName.textContent =
-          selectedBoard === "cyd"
-            ? "CYDBlocker CYD Firmware"
-            : "CYDBlocker ESP32 Firmware";
-
-        statusElement.textContent =
-          "Latest published firmware version loaded.";
-
-        statusElement.className = "status update";
-
-      } catch (error) {
-        versionElement.textContent = "Unavailable";
-        versionName.textContent = "Could not load firmware information.";
-        statusElement.textContent = error.message;
-        statusElement.className = "status error";
-      }
-    }
-
-    board.addEventListener("change", checkVersion);
-
-    checkButton.addEventListener("click", checkVersion);
-
-    checkVersion();
-  </script>
-
+  <h2>Help</h2>
+  <details>
+    <summary>Which board do I have?</summary>
+    <p>The CYD has a built-in screen and is labelled ESP32-2432S028. A DevKit V1 is a bare board with pins along both sides.</p>
+  </details>
+  <details>
+    <summary>How do I see what the board is doing?</summary>
+    <p>Press Install again, choose the port and open Logs &amp; Console if it’s offered.</p>
+  </details>
+  <details>
+    <summary>My board isn’t showing up</summary>
+    <p>Use a USB cable that carries data, not a charge-only one. You may need the CP210x or CH340 driver.</p>
+  </details>
+  <details>
+    <summary>Installation won’t start</summary>
+    <p>Hold the BOOT button while it connects, and close any serial monitor using the port.</p>
+  </details>
+  <button id="share" type="button">Copy link to this page</button>
+  <p><a href="https://github.com/X-Zard-X/CYDBlocker/issues">Report a problem</a></p>
+  <p><a href="https://github.com/X-Zard-X/CYDBlocker">Source code on GitHub</a>. Made by Zard.</p>
+</main>
+<script>
+const installer = document.querySelector('esp-web-install-button');
+const status = document.getElementById('version');
+async function select(path) {
+  installer.setAttribute('manifest', path);
+  installer.manifest = path;
+  status.textContent = 'Checking firmware version…';
+  let text;
+  try {
+    const res = await fetch(path, { cache: 'no-store' });
+    if (!res.ok) throw new Error(res.status);
+    text = 'Latest version: ' + (await res.json()).version;
+  } catch {
+    text = 'Couldn’t load ' + path + '. Check that the file is next to this page.';
+  }
+  if (installer.getAttribute('manifest') === path) status.textContent = text;
+}
+document.querySelectorAll('[name=board]').forEach(r => r.addEventListener('change', () => select(r.value)));
+select(document.querySelector('[name=board]:checked').value);
+const share = document.getElementById('share');
+share.addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(location.href);
+    share.textContent = 'Link copied';
+  } catch {
+    share.textContent = 'Couldn’t copy. Use the address bar.';
+  }
+});
+(async () => {
+  const notes = document.getElementById('notes').firstElementChild;
+  try {
+    const res = await fetch('https://api.github.com/repos/X-Zard-X/CYDBlocker/releases/latest');
+    if (!res.ok) throw new Error(res.status);
+    const r = await res.json();
+    notes.textContent = (r.name || r.tag_name) + '\n' + (r.body || 'No notes for this release.');
+  } catch {
+    notes.textContent = 'No release notes available right now.';
+  }
+})();
+</script>
 </body>
 </html>
